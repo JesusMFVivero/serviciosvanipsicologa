@@ -1,0 +1,334 @@
+html {
+  scrollbar-color: rgba(91, 33, 138, .22) transparent;
+  scrollbar-width: thin;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-color: rgba(91, 33, 138, .22);
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(47, 85, 212, .34);
+}
+
+.menu-trigger {
+  position: fixed;
+  z-index: 32;
+  top: 20px;
+  left: 20px;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  align-content: center;
+  justify-items: center;
+  gap: 5px;
+  padding: 10px;
+  border: 1px solid rgba(91, 33, 138, .14);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .86);
+  box-shadow: 0 7px 22px rgba(62, 49, 100, .12);
+  backdrop-filter: blur(10px);
+}
+
+.menu-trigger span {
+  display: block;
+  width: 21px;
+  height: 2px;
+  border-radius: 2px;
+  background: #5b218a;
+  transition: background .2s ease, width .2s ease;
+}
+
+.menu-trigger span:nth-child(2) {
+  width: 16px;
+  margin-left: -5px;
+  background: #2f55d4;
+}
+
+.menu-trigger:hover span {
+  width: 21px;
+}
+
+.menu-backdrop {
+  position: fixed;
+  z-index: 29;
+  inset: 0;
+  border: 0;
+  background: rgba(37, 31, 57, .26);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease, visibility .25s ease;
+}
+
+.site-menu {
+  position: fixed;
+  z-index: 31;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  width: min(390px, calc(100vw - 34px));
+  flex-direction: column;
+  padding: 30px 22px 24px;
+  overflow-y: auto;
+  border-right: 1px solid rgba(255, 255, 255, .8);
+  border-radius: 0 24px 24px 0;
+  background: rgba(250, 248, 255, .97);
+  box-shadow: 14px 0 42px rgba(45, 37, 78, .16);
+  transform: translateX(-105%);
+  transition: transform .3s ease;
+  backdrop-filter: blur(18px);
+}
+
+.menu-heading {
+  margin: 0 0 5px 56px;
+  color: #5b218a;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+.menu-description {
+  margin: 0 0 22px;
+  color: #77718a;
+  font-size: .9rem;
+}
+
+.menu-links {
+  display: grid;
+  gap: 12px;
+}
+
+.menu-link {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+  padding: 10px;
+  border: 1px solid rgba(72, 66, 119, .12);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .74);
+  color: #494456;
+  text-decoration: none;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.menu-link:hover {
+  transform: translateX(3px);
+  border-color: rgba(47, 85, 212, .35);
+  box-shadow: 0 5px 16px rgba(47, 85, 212, .08);
+}
+
+.menu-link[aria-current="page"] {
+  border-color: rgba(123, 44, 191, .38);
+  background: linear-gradient(110deg, rgba(238, 233, 250, .85), rgba(255, 255, 255, .82));
+}
+
+.menu-link-label {
+  order: -1;
+  padding-left: 2px;
+  color: #4a4358;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 1.12rem;
+}
+
+.menu-thumb {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 66px;
+  flex: 0 0 66px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  overflow: hidden;
+  padding: 8px;
+  border: 1px solid rgba(91, 33, 138, .1);
+  border-radius: 10px;
+  background:
+    radial-gradient(ellipse at 86% 20%, rgba(201, 188, 239, .48), transparent 45%),
+    #fff;
+}
+
+.thumb-brand {
+  display: block;
+  width: 36px;
+  height: 4px;
+  flex: 0 0 4px;
+  border-radius: 4px;
+  background: #7b2cbf;
+}
+
+.thumb-body {
+  display: flex;
+  min-height: 0;
+  align-items: center;
+  gap: 7px;
+}
+
+.thumb-visual {
+  display: block;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 29px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #d9c4ef, #aebff0);
+}
+
+.thumb-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.thumb-copy i {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 4px;
+  background: #e5e2ed;
+}
+
+.thumb-copy i:last-child {
+  width: 65%;
+}
+
+.menu-thumb--home {
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 50% 34%, rgba(221, 204, 242, .56), transparent 55%),
+    #fff;
+}
+
+.menu-thumb--home .thumb-brand {
+  width: 55px;
+  background: #7b2cbf;
+}
+
+.menu-thumb--home .thumb-body {
+  flex-direction: column;
+  gap: 4px;
+}
+
+.menu-thumb--home .thumb-visual {
+  width: 24px;
+  height: 24px;
+  flex-basis: 24px;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 5px rgba(91, 33, 138, .16);
+}
+
+.menu-thumb--home .thumb-copy {
+  width: 43px;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+.menu-thumb--servicios .thumb-body {
+  align-items: stretch;
+}
+
+.menu-thumb--servicios .thumb-visual {
+  width: 56px;
+  height: 27px;
+  flex-basis: 56px;
+  border-radius: 5px;
+  background: linear-gradient(145deg, #d9c4ef, #c0c8f4);
+  box-shadow: 72px 0 0 -2px #e6e3f2, 144px 0 0 -2px #dce5fc;
+}
+
+.menu-thumb--servicios .thumb-copy {
+  display: none;
+}
+
+.menu-thumb--recomendaciones .thumb-brand {
+  background: #2f55d4;
+}
+
+.menu-thumb--recomendaciones .thumb-visual {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  flex-basis: 24px;
+  border-radius: 6px;
+  background: #eee9fa;
+}
+
+.menu-thumb--recomendaciones .thumb-visual::after {
+  position: absolute;
+  top: 3px;
+  left: 5px;
+  color: #2f55d4;
+  content: "“";
+  font-family: Georgia, serif;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.menu-thumb--sobre-mi .thumb-visual {
+  width: 29px;
+  height: 29px;
+  flex-basis: 29px;
+  border: 2px solid #fff;
+  background: linear-gradient(145deg, #d4c1eb, #aab9e8);
+  box-shadow: 0 0 0 1px rgba(91, 33, 138, .12);
+}
+
+.site-menu-open .menu-backdrop {
+  visibility: visible;
+  opacity: 1;
+}
+
+.site-menu-open .site-menu {
+  transform: translateX(0);
+}
+
+.site-menu-open {
+  overflow: hidden;
+}
+
+.menu-trigger:focus-visible,
+.menu-link:focus-visible {
+  outline: 3px solid rgba(47, 85, 212, .58);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .menu-trigger {
+    top: 14px;
+    left: 14px;
+  }
+
+  .site-menu {
+    width: min(360px, calc(100vw - 28px));
+    padding: 25px 16px 20px;
+  }
+
+  .menu-link {
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-trigger span,
+  .menu-backdrop,
+  .site-menu,
+  .menu-link {
+    transition-duration: .01ms;
+  }
+}
+. 
